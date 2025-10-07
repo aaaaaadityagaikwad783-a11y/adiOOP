@@ -1,0 +1,44 @@
+CODE
+//Aditya Gaikwad
+//B24CE1101
+#include <iostream>
+using namespace std;
+class Exception {
+private:
+double num1, num2;
+public:
+void readnumbers() {
+cout << "Enter the Numerator: ";
+cin >> num1;
+cout << "Enter the Denominator: ";
+cin >> num2;
+}
+double dividenum() {
+if (num2 == 0) {
+throw "Error: cannot divide by zero";
+}
+return num1 / num2;
+}
+};
+int main() {
+Exception calc;
+calc.readnumbers();
+try {
+double result = calc.dividenum();
+cout << "Result = " << result << endl;
+}
+catch (const char* e) {
+cout << e << endl;
+}
+return 0;
+}
+OUTPUT
+OUTPUT 1
+Enter the Numerator: 4
+Enter the Denominator: 0
+ERROR!
+Error: cannot divide by zero
+OUTPUT2
+Enter the Numerator: 6
+Enter the Denominator: 7
+Result = 0.85714
